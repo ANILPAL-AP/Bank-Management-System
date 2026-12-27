@@ -1,5 +1,6 @@
 # BANK MANAGEMENT SYSTEM
 ## Complete Project Analysis & Deployment Report
+## Develop basic misunderstanding purpose make
 
 **Project Name:** Bank Management System  
 **Developer:** Anil Kumar Pal  

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash Withdrawal</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Customer Banking Portal</p>
+    </header>
+
+    <main class="login-container">
+
+        <h2>Cash Withdrawal</h2>
+        <p>Withdraw money from your bank account.</p>
+
+        {% if message %}
+            <p class="error-message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/withdraw" method="POST">
+
+            <label>Enter Amount (Rs.)</label>
+
+            <input
+                type="number"
+                name="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="Enter withdrawal amount"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Withdraw Money
+            </button>
+
+        </form>
+
+        <p><a href="/dashboard">Back to Dashboard</a></p>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System</p>
+    </footer>
+
+</body>
+</html>

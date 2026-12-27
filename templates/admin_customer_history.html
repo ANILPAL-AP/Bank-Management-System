@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Transaction History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .details-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid #0D9488;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+            margin: 25px auto;
+            text-align: left;
+        }
+
+        .details-card p {
+            padding: 8px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .transaction-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+            overflow-x: auto;
+        }
+
+        .transaction-table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .transaction-table th {
+            background: #142D4E;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .transaction-table td {
+            padding: 13px;
+            border-bottom: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        .transaction-table tr:nth-child(even) {
+            background: #F1F5F9;
+        }
+
+        .transaction-table tr:hover {
+            background: #CCFBF1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Administration Portal</p>
+    </header>
+
+    <main>
+
+        <h2>Customer Transaction History</h2>
+
+        <div class="details-card">
+
+            <h2>Customer Details</h2>
+
+            <p><strong>Account Number:</strong> {{ customer[0] }}</p>
+            <p><strong>Name:</strong> {{ customer[1] }}</p>
+            <p><strong>Username:</strong> {{ customer[2] }}</p>
+            <p><strong>Balance:</strong> ₹{{ customer[3] }}</p>
+            <p><strong>Status:</strong> {{ status_text }}</p>
+
+        </div>
+
+        <h2>All Transactions</h2>
+
+        <div class="transaction-container">
+
+            <table class="transaction-table">
+
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Related Account</th>
+                    <th>Remarks</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for transaction in transactions %}
+
+                <tr>
+                    {% for item in transaction %}
+                        <td>{{ item if item is not none else '-' }}</td>
+                    {% endfor %}
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">No Transactions Found</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <br><br>
+
+        <a href="/admin-search" class="btn">
+            Back to Search
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System | Administration</p>
+    </footer>
+
+</body>
+</html>

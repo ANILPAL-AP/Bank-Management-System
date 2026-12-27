@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Customers</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .customer-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        .customer-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .customer-table th {
+            background: #142D4E;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .customer-table td {
+            padding: 13px;
+            border-bottom: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        .customer-table tr:nth-child(even) {
+            background: #F1F5F9;
+        }
+
+        .customer-table tr:hover {
+            background: #CCFBF1;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .active {
+            background: #D1FAE5;
+            color: #047857;
+        }
+
+        .inactive {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .action-btn {
+            padding: 8px 13px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            background: #0D9488;
+        }
+
+        .action-btn:hover {
+            background: #0F766E;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Administration Portal</p>
+    </header>
+
+    <main>
+
+        <h2>All Customers</h2>
+        <p>Manage and monitor registered bank customers.</p>
+
+        <a href="/admin-search" class="btn">Search Customer</a>
+
+        <div class="customer-container">
+
+            <table class="customer-table">
+
+                <tr>
+                    <th>Account Number</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Age</th>
+                    <th>City</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for customer in customers %}
+
+                <tr>
+                    <td>{{ customer[0] }}</td>
+                    <td>{{ customer[1] }}</td>
+                    <td>{{ customer[2] }}</td>
+                    <td>{{ customer[3] }}</td>
+                    <td>{{ customer[4] }}</td>
+                    <td>₹{{ customer[5] }}</td>
+
+                    <td>
+                        {% if customer[6] == 'Active' %}
+                            <span class="status active">Active</span>
+                        {% else %}
+                            <span class="status inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form action="/admin-toggle-status/{{ customer[0] }}" method="POST">
+
+                            {% if customer[6] == 'Active' %}
+                                <button type="submit" class="action-btn">
+                                    Deactivate
+                                </button>
+                            {% else %}
+                                <button type="submit" class="action-btn">
+                                    Activate
+                                </button>
+                            {% endif %}
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <br><br>
+
+        <a href="/admin-dashboard" class="btn admin-btn">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System | Administration</p>
+    </footer>
+
+</body>
+</html>

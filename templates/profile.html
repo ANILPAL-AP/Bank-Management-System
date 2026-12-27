@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .profile-container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+            border-top: 4px solid #0D9488;
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .profile-table th {
+            background: #142D4E;
+            color: white;
+            width: 40%;
+            padding: 14px;
+        }
+
+        .profile-table td {
+            background: #F8FAFC;
+            padding: 14px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .profile-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Customer Banking Portal</p>
+    </header>
+
+    <main>
+
+        <h2>My Profile</h2>
+        <p>View your personal and account information.</p>
+
+        <div class="profile-container">
+
+            <table class="profile-table">
+
+                <tr>
+                    <th>Customer Name</th>
+                    <td>{{ customer[0] }}</td>
+                </tr>
+
+                <tr>
+                    <th>Username</th>
+                    <td>{{ customer[1] }}</td>
+                </tr>
+
+                <tr>
+                    <th>Age</th>
+                    <td>{{ customer[2] }}</td>
+                </tr>
+
+                <tr>
+                    <th>City</th>
+                    <td>{{ customer[3] }}</td>
+                </tr>
+
+                <tr>
+                    <th>Account Number</th>
+                    <td>{{ customer[4] }}</td>
+                </tr>
+
+                <tr>
+                    <th>Account Status</th>
+                    <td>{{ customer[5] }}</td>
+                </tr>
+
+            </table>
+
+            <div class="profile-links">
+
+                <a href="/update-profile" class="btn">Update Profile</a>
+
+                <a href="/change-password" class="btn">Change Password</a>
+
+                <a href="/download-account-summary" class="btn">
+                    Download Account Summary PDF
+                </a>
+
+                <a href="/dashboard" class="btn admin-btn">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System</p>
+    </footer>
+
+</body>
+</html>

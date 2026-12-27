@@ -1,0 +1,156 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F1F5F9;
+    color: #1E293B;
+    text-align: center;
+}
+
+header {
+    background: #142D4E;
+    color: white;
+    padding: 28px;
+    border-bottom: 4px solid #0D9488;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+main h2 {
+    margin-bottom: 18px;
+    color: #142D4E;
+}
+
+main p {
+    margin-bottom: 20px;
+}
+
+.login-container {
+    max-width: 450px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(20, 45, 78, 0.10);
+    border-top: 4px solid #0D9488;
+}
+
+.login-container h2 {
+    color: #142D4E;
+    margin-bottom: 20px;
+}
+
+.login-container form {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.login-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #0D9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background: #0D9488;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0F766E;
+    transform: translateY(-2px);
+}
+
+.admin-btn {
+    background: #334155;
+}
+
+.admin-btn:hover {
+    background: #1E293B;
+}
+
+.error-message {
+    color: #B91C1C;
+    background: #FEE2E2;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+a {
+    color: #0D9488;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background: #142D4E;
+    color: white;
+    padding: 18px;
+    margin-top: 50px;
+}
+.sender-info {
+    background: #E0F2F1;
+    border-left: 4px solid #0D9488;
+    padding: 18px;
+    margin: 25px 0;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.sender-info h3 {
+    color: #142D4E;
+    margin-bottom: 15px;
+}
+
+.sender-info p {
+    margin: 10px 0;
+    color: #334155;
+}

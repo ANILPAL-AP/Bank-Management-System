@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .history-container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #142D4E;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background: #F1F5F9;
+        }
+
+        tr:hover {
+            background: #CCFBF1;
+        }
+
+        .history-actions {
+            margin: 25px 0;
+        }
+
+        .empty-message {
+            color: #64748B;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Customer Banking Portal</p>
+    </header>
+
+    <main>
+
+        <h2>Transaction History</h2>
+        <p>View all your banking transactions.</p>
+
+        <div class="history-actions">
+            <a href="/download-statement" class="btn">
+                Download PDF Statement
+            </a>
+        </div>
+
+        <div class="history-container">
+
+            <table>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Related Account</th>
+                    <th>Remarks</th>
+                    <th>Date</th>
+                </tr>
+
+                {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction[0] }}</td>
+                    <td>{{ transaction[1] }}</td>
+                    <td>₹{{ transaction[2] }}</td>
+                    <td>{{ transaction[3] or '-' }}</td>
+                    <td>{{ transaction[4] or '-' }}</td>
+                    <td>{{ transaction[5] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% if not transactions %}
+                <p class="empty-message">No transactions found.</p>
+            {% endif %}
+
+        </div>
+
+        <br><br>
+
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System</p>
+    </footer>
+
+</body>
+</html>

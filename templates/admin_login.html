@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Administration Portal</p>
+    </header>
+
+    <main class="login-container">
+
+        <h2>Admin Login</h2>
+        <p>Login to access the administration panel.</p>
+
+        {% if message %}
+            <p class="error-message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/admin-login" method="POST">
+
+            <label>Admin Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter admin username" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit" class="btn">Admin Login</button>
+
+        </form>
+
+        <a href="/">Back to Home</a>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System</p>
+    </footer>
+
+</body>
+</html>

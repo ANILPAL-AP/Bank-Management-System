@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Transfer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Customer Banking Portal</p>
+    </header>
+
+    <main class="login-container">
+
+        <h2>Fund Transfer</h2>
+        <p>Transfer money to another bank account.</p>
+
+        {% if message %}
+            <p class="error-message">{{ message }}</p>
+        {% endif %}
+<div class="sender-info">
+
+    <h3>Sender Information</h3>
+
+    <p><strong>Sender Name:</strong> {{ sender[0] }}</p>
+
+    <p><strong>Account Number:</strong> {{ sender[1] }}</p>
+
+    <p><strong>Available Balance:</strong> Rs. {{ sender[2] }}</p>
+
+</div>
+        <form action="/transfer" method="POST">
+
+            <label>Receiver Account Number</label>
+            <input
+                type="number"
+                name="account_no"
+                placeholder="Enter receiver account number"
+                required
+            >
+
+            <label>Transfer Amount (Rs.)</label>
+            <input
+                type="number"
+                name="amount"
+                min="1"
+                step="1"
+                placeholder="Enter transfer amount"
+                required
+            >
+
+            <button type="submit" class="btn">
+                Transfer Money
+            </button>
+
+        </form>
+
+        <p><a href="/dashboard">Back to Dashboard</a></p>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System</p>
+    </footer>
+
+</body>
+</html>

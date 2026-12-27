@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Customer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .search-container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 4px solid #0D9488;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+        }
+
+        .search-container form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-container input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+        }
+
+        .search-table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+            overflow-x: auto;
+        }
+
+        .search-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .search-table th {
+            background: #142D4E;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        .search-table td {
+            padding: 12px;
+            border-bottom: 1px solid #E2E8F0;
+            text-align: left;
+        }
+
+        .search-table tr:nth-child(even) {
+            background: #F1F5F9;
+        }
+
+        .search-table tr:hover {
+            background: #CCFBF1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Administration Portal</p>
+    </header>
+
+    <main>
+
+        <h2>Search Customer</h2>
+        <p>Find customers by name or account number.</p>
+
+        <div class="search-container">
+
+            <form method="POST" action="/admin-search">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Enter Name or Account Number"
+                    required
+                >
+
+                <button type="submit" class="btn">
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+        <h2>Search Results</h2>
+
+        <div class="search-table-container">
+
+            <table class="search-table">
+
+                <tr>
+                    <th>Account No</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Age</th>
+                    <th>City</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for customer in customers %}
+
+                <tr>
+                    {% for item in customer %}
+                        <td>{{ item }}</td>
+                    {% endfor %}
+
+                    <td>
+                        <a href="/admin-customer-history/{{ customer[0] }}">
+                            View History
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8">No Customer Found</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <br><br>
+
+        <a href="/admin-dashboard" class="btn admin-btn">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System | Administration</p>
+    </footer>
+
+</body>
+</html>

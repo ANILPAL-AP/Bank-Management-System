@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .admin-card {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 40px 25px;
+            background: white;
+            border-radius: 12px;
+            border-top: 5px solid #0D9488;
+            box-shadow: 0 4px 15px rgba(20,45,78,0.10);
+        }
+
+        .admin-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .admin-card h2 {
+            margin-bottom: 15px;
+        }
+
+        .admin-card p {
+            color: #64748B;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Administration Portal</p>
+    </header>
+
+    <main>
+
+        <div class="admin-card">
+
+            <div class="admin-icon">🏦</div>
+
+            <h2>Admin Dashboard</h2>
+
+            <h3>Welcome, Admin!</h3>
+
+            <p>Manage customers and monitor banking activities.</p>
+
+            <br>
+
+            <div class="home-buttons">
+
+                <a href="/admin-customers" class="btn">
+                    View All Customers
+                </a>
+
+                <a href="/logout" class="btn admin-btn">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System | Administration</p>
+    </footer>
+
+</body>
+</html>

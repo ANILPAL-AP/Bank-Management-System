@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Bank Management System</h1>
+        <p>Customer Portal</p>
+    </header>
+
+    <main class="login-container">
+
+        <h2>Update Profile</h2>
+        <p>Update your personal information.</p>
+
+        {% if message %}
+            <p class="error-message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/update-profile" method="POST">
+
+            <label>Customer Name</label>
+            <input type="text" name="name"
+                   value="{{ customer[0] }}" required>
+
+            <label>Age</label>
+            <input type="number" name="age"
+                   value="{{ customer[1] }}" min="18" required>
+
+            <label>City</label>
+            <input type="text" name="city"
+                   value="{{ customer[2] }}" required>
+
+            <button type="submit" class="btn">Update Profile</button>
+
+        </form>
+
+        <p><a href="/profile">Back to Profile</a></p>
+        <p><a href="/dashboard">Dashboard</a></p>
+
+    </main>
+
+    <footer>
+        <p>Bank Management System</p>
+    </footer>
+
+</body>
+</html>

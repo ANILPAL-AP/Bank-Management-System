@@ -1,14 +1,14 @@
 import os
-from dotenv import load_dotenv
-from flask import Flask, render_template, request, redirect, session, send_file
-import mysql.connector
 import hashlib
 from decimal import Decimal, InvalidOperation
 from io import BytesIO
+
+from dotenv import load_dotenv
+from flask import Flask, render_template, request, redirect, session, send_file
+import mysql.connector
+
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
-from dotenv import load_dotenv
-import os
 
 load_dotenv()
 
@@ -16,23 +16,29 @@ DB_HOST = os.getenv("DB_HOST")
 DB_USER = os.getenv("DB_USER")
 DB_PASSWORD = os.getenv("DB_PASSWORD")
 DB_NAME = os.getenv("DB_NAME")
+DB_PORT = int(os.getenv("DB_PORT", "3308"))
+
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 app = Flask(__name__)
-app.secret_key = "bank-management-system-secret-key-change-this"
+app.secret_key = SECRET_KEY
 
-
-# ==========================================
-# DATABASE CONNECTION
-# ==========================================
 
 def get_db_connection():
-    return mysql.connector.connect(
-        host=DB_HOST,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        database=DB_NAME
-    )
+    try:
+        conn = mysql.connector.connect(
+            host=DB_HOST,
+            user=DB_USER,
+            password=DB_PASSWORD,
+            database=DB_NAME,
+            port=DB_PORT,
+            connection_timeout=20
+        )
+        return conn
 
+    except mysql.connector.Error as error:
+        print("Database Connection Error:", error)
+        raise
 # ==========================================
 # COMMON FUNCTIONS
 # ==========================================
@@ -1330,13 +1336,15 @@ def logout():
 # RUN APPLICATION
 # ==========================================
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
-load_dotenv()
 
-app.secret_key = os.getenv("SECRET_KEY")
+    try:
+        conn = get_db_connection()
+        print("Online MySQL Connected Successfully!")
+        conn.close()
 
-DB_HOST = os.getenv("DB_HOST")
-DB_USER = os.getenv("DB_USER")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
-DB_NAME = os.getenv("DB_NAME")
+    except Exception as e:
+        print("Database Connection Failed:", e)
+
+    app.run(debug=False)
